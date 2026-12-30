@@ -1,6 +1,6 @@
 # Tessera Waveshare ESP32-S3 Touch AMOLED 1.64
 
-An ESPHome package for the Waveshare ESP32-S3-Touch-AMOLED-1.64, using Tessera's shared firmware. The board definition is kept here so it can be shared independently while the board is not in Tessera's released board catalog.
+An ESPHome package for the [Waveshare ESP32-S3-Touch-AMOLED-1.64](https://www.waveshare.com/esp32-s3-touch-amoled-1.64.htm), using Tessera's shared firmware. The board definition is kept here so it can be shared independently while the board is not in Tessera's released board catalog.
 
 ## Add it to Tessera (recommended)
 
