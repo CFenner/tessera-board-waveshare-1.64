@@ -2,21 +2,30 @@
 
 An ESPHome package for the Waveshare ESP32-S3-Touch-AMOLED-1.64, using Tessera's shared firmware. The board definition is kept here so it can be shared independently while the board is not in Tessera's released board catalog.
 
-## Preferred setup: Tessera New screen
+## Add it to Tessera (recommended)
 
-When this board is available in your installed Tessera app, prefer the guided
-setup: click **+**, choose **New screen**, then **I have another screen** and
-search for **Waveshare 1.64**. The wizard creates the screen profile and guides
-you through building and installing it. See Tessera's
-[New screen guide](https://github.com/MaxGramser/homeassistant_espscreen/blob/main/docs/EASY_SETUP.md).
+This community board can be added by link with Tessera 0.4.135 or newer:
 
-This standalone repository does not add a board to the app's catalog. The
-released app does not list the Waveshare 1.64 yet, so use the manual ESPHome
-package below unless your installed app already includes this board.
+1. Open **New screen** and choose **I have another screen**.
+2. Choose **Add a board with a link or a folder**.
+3. Paste the repository URL:
+   `https://github.com/CFenner/tessera-board-waveshare-1.64`
+4. Add **Waveshare ESP32-S3-Touch-AMOLED-1.64** to the list, then select it
+   when creating a screen.
+5. Choose the PCB version when prompted. Select `V1.1` for the common tested
+   pinout, or `V1` for the alternate GPIO9 display chip select.
 
-The standalone package defaults to V1.1. The current board definition does not
-offer a separate PCB-revision choice, so a V1 board needs the GPIO9 override
-described below.
+Tessera reads the board description and hardware file from this repository,
+then builds the screen with its own shared firmware. The board appears as a
+community board at the end of the list, not among Tessera's built-in boards.
+See Tessera's [guide to adding a board](https://github.com/MaxGramser/homeassistant_espscreen/blob/main/docs/OWN_BOARDS.md).
+
+V1.1 has been tried on hardware. V1 and its GPIO9 choice have not, so use that
+option only when the PCB marking says `V1`. The package's manual V1 override is
+described below as well.
+
+If your installed Tessera is older than 0.4.135, update it or use the manual
+ESPHome package below.
 
 ## Product photos
 

@@ -1,0 +1,21 @@
+tessera_board: 1
+
+id: waveshare164
+name: Waveshare
+model: ESP32-S3-Touch-AMOLED-1.64
+maker: CFenner
+version: "0.1.0"
+file: board.yaml
+
+works:
+  - "V1.1: display, touch, brightness and BOOT standby"
+  - Wake-on-movement after automatic standby
+does_not_work: []
+not_tested:
+  - V1 PCB and its GPIO9 display chip select
+  - Connected battery
+  - Wake-on-movement after standby by hand
+  - Lying-down orientation
+
+choices:
+  PCB_VERSION: [V1.1, V1]
