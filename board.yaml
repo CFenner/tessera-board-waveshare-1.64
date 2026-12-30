@@ -1,0 +1,91 @@
+packages:
+  build: !include ../hardware/esp-idf.yaml
+  look: !include ../looks/compact.yaml
+  large_icons: !include ../features/large-icons.yaml
+  touch: !include ../features/capacitive-touch.yaml
+  backlight: !include ../features/backlight.yaml
+  self_test: !include ../features/self-test.yaml
+  standby_key: !include ../features/standby-key.yaml
+  wake_when_moved: !include ../features/wake-when-moved.yaml
+  battery_voltage: !include ../features/battery-voltage.yaml
+  battery_adc: !include ../features/battery-adc.yaml
+
+substitutions:
+  BOARD_ID: "waveshare164"
+  DEVICE_NAME: "waveshare164-new"
+  DEVICE_FRIENDLY_NAME: "My Waveshare 1.64"
+  STANDBY_KEY_PIN: GPIO0
+  WAKE_WHEN_MOVED_AT_FIRST: RESTORE_DEFAULT_ON
+  AUTO_DIM_TIMEOUT: "60"
+  DIM_BRIGHTNESS: "0"
+  NIGHT_DIM_BRIGHTNESS: "0"
+  BATTERY_PIN: GPIO4
+  BATTERY_DIVIDER: "3.0"
+  PANEL_W: "280"
+  PANEL_H: "456"
+  DISPLAY_DPI: "230"
+  TOUCH_CONTROLLER: "FT3168"
+  ROTATION_LANDSCAPE: "90"
+  GRID_COLS: "1"
+  GRID_ROWS: "1"
+  GRID_ROWS_PORTRAIT: "2"
+  SCREEN_MAX_TILES: "128"
+  SCREEN_MAX_PAGES: "24"
+  SCREEN_MAX_BAR_ITEMS: "12"
+  LVGL_BUFFER_SIZE: "12%"
+  PCB_VERSION: "V1.1"
+
+esp32:
+  board: esp32-s3-devkitc-1
+  variant: esp32s3
+  flash_size: 16MB
+  cpu_frequency: 240MHz
+
+psram:
+  mode: octal
+  speed: 80MHz
+
+spi:
+  id: lcd
+  type: quad
+  clk_pin: GPIO10
+  data_pins: [GPIO11, GPIO12, GPIO13, GPIO14]
+
+i2c:
+  id: touch_bus
+  sda: GPIO47
+  scl: GPIO48
+
+motion:
+  - platform: qmi8658
+    id: board_motion
+    i2c_id: touch_bus
+    update_interval: 100ms
+    accelerometer_odr: 125HZ
+    gyroscope_odr: 125HZ
+    gyroscope_range: 256DPS
+
+output:
+  - platform: template
+    id: gpio_backlight_pwm
+    type: float
+    write_action:
+      - lambda: 'id(my_display).set_brightness((uint8_t) (state * 255.0f));'
+
+touchscreen:
+  - platform: ft63x6
+    id: ts_touch
+    i2c_id: touch_bus
+    display: my_display
+    update_interval: 20ms
+
+display:
+  - platform: mipi_spi
+    id: my_display
+    model: WAVESHARE-ESP32-S3-TOUCH-AMOLED-1.64
+    spi_id: lcd
+    cs_pin:
+      number: ${ 'GPIO9' if PCB_VERSION == 'V1' else 'GPIO46' }
+      ignore_strapping_warning: true
+    update_interval: never
+    auto_clear_enabled: false

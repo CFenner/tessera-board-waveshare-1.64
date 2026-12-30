@@ -1,0 +1,8 @@
+# Manual alternative: add this package to an ESPHome device YAML.
+# Keep your own esphome:, api:, ota: and wifi: sections.
+packages:
+  screen:
+    url: https://github.com/CFenner/tessera-board-waveshare-1.64
+    ref: main
+    files: [packages/waveshare164.yaml]
+    refresh: 0s
