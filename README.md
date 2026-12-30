@@ -27,6 +27,11 @@ described below as well.
 If your installed Tessera is older than 0.4.135, update it or use the manual
 ESPHome package below.
 
+The panel is physically 1.64 inches, but Tessera currently reports it as about
+2.3 inches. The board uses a 230-DPI UI scale to keep controls legible on the
+small glass, below its physical density of about 326 DPI. Native support is
+proposed in the open [MaxGramser/homeassistant_espscreen#584](https://github.com/MaxGramser/homeassistant_espscreen/pull/584).
+
 ## Product photos
 
 These illustrative front and PCB photos are loaded from the
@@ -66,6 +71,10 @@ standby, and wake-on-movement is enabled by default.
 
 A screen that has already saved its own settings keeps those values, so its
 standby timeout or brightness may differ from these defaults.
+
+On V1.1, wake-on-movement has been tested after both automatic and
+BOOT-button standby. The display also changes orientation when the device is
+turned.
 
 ## Manual ESPHome package setup
 
