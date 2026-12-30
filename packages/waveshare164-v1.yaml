@@ -1,0 +1,5 @@
+display:
+  - id: !extend my_display
+    cs_pin:
+      number: GPIO9
+      ignore_strapping_warning: true
