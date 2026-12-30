@@ -2,6 +2,22 @@
 
 An ESPHome package for the Waveshare ESP32-S3-Touch-AMOLED-1.64, using Tessera's shared firmware. The board definition is kept here so it can be shared independently while the board is not in Tessera's released board catalog.
 
+## Preferred setup: Tessera New screen
+
+When this board is available in your installed Tessera app, prefer the guided
+setup: click **+**, choose **New screen**, then **I have another screen** and
+search for **Waveshare 1.64**. The wizard creates the screen profile and guides
+you through building and installing it. See Tessera's
+[New screen guide](https://github.com/MaxGramser/homeassistant_espscreen/blob/main/docs/EASY_SETUP.md).
+
+This standalone repository does not add a board to the app's catalog. The
+released app does not list the Waveshare 1.64 yet, so use the manual ESPHome
+package below unless your installed app already includes this board.
+
+The standalone package defaults to V1.1. The current board definition does not
+offer a separate PCB-revision choice, so a V1 board needs the GPIO9 override
+described below.
+
 ## Product photos
 
 These illustrative front and PCB photos are loaded from the
@@ -31,7 +47,18 @@ Waveshare's documentation has [photos and the V1/V1.1 pin tables][versions].
 The V1.1 design also moves the IMU interrupt pin, but this package reads the
 QMI8658 over I2C and does not configure that interrupt.
 
-## Use the package
+## AMOLED behavior
+
+This display has no LED backlight. Tessera changes its brightness by sending a
+command to the AMOLED panel. By default, the screen goes dark after 60 seconds
+of inactivity, with both daytime and night standby brightness set to 0%. This
+is expected behavior and helps limit OLED wear. The BOOT button toggles
+standby, and wake-on-movement is enabled by default.
+
+A screen that has already saved its own settings keeps those values, so its
+standby timeout or brightness may differ from these defaults.
+
+## Manual ESPHome package setup
 
 Add this to an ESPHome device YAML, keeping your existing `esphome:`, `api:`, `ota:` and `wifi:` sections:
 
@@ -62,7 +89,7 @@ packages:
 
 Use `ref: main` to follow the latest board changes. A tag pins this repository's board files, but the package currently takes Tessera's shared firmware from its `main` branch. To pin that too, set `GITHUB_REF` in `packages/waveshare164.yaml` to a compatible Tessera release ref.
 
-The package gets Tessera's shared firmware, features, fonts, and component from `MaxGramser/homeassistant_espscreen` on its `main` branch. The board is not added to the released Tessera app's **New screen** catalog by this repository alone. That catalog needs a separate app release.
+The package gets Tessera's shared firmware, features, fonts, and component from `MaxGramser/homeassistant_espscreen` on its `main` branch.
 
 ## Board details
 
