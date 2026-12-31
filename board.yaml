@@ -23,6 +23,8 @@ substitutions:
   BATTERY_DIVIDER: "3.0"
   PANEL_W: "280"
   PANEL_H: "456"
+  # UI scale, not the physical density (about 326 DPI), which cut labels to a few letters.
+  # Tessera therefore reports the screen as about 2.3 inches.
   DISPLAY_DPI: "230"
   TOUCH_CONTROLLER: "FT3168"
   ROTATION_LANDSCAPE: "90"

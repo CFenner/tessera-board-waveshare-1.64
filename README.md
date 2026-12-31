@@ -29,7 +29,8 @@ ESPHome package below.
 
 The panel is physically 1.64 inches, but Tessera currently reports it as about
 2.3 inches. The board uses a 230-DPI UI scale to keep controls legible on the
-small glass, below its physical density of about 326 DPI. Native support is
+small glass, below its physical density of about 326 DPI. At 326 DPI, labels
+were cut to a few letters. Native support is
 proposed in the open [MaxGramser/homeassistant_espscreen#584](https://github.com/MaxGramser/homeassistant_espscreen/pull/584).
 
 ## Product photos
