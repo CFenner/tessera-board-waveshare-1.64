@@ -43,10 +43,7 @@ check the board's printed version marking below.
 
 ## 3D-printed wall plug holder
 
-Want to put the screen to use without a desk stand or wall mounting? We
-designed a 3D-printable holder that clips onto a USB wall charger and tilts the
-display by 45 degrees, in portrait or landscape. Download the model from
-Printables: [45° wall plug display holder for Waveshare ESP32][holder].
+Want to put the screen to use without a desk stand or wall mounting? We designed a 3D-printable holder that clips onto a USB wall charger and tilts the display by 45 degrees, in portrait or landscape. Download the model from Printables: [45° wall plug display holder for Waveshare ESP32][holder].
 
 [<img src="wall-plug-holder.jpg" alt="Rendering of the display in an orange 45-degree holder, clipped onto a USB charger in a wall socket" width="600">][holder]
 
