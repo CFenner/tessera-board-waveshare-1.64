@@ -15,6 +15,7 @@ works:
 does_not_work: []
 not_tested:
   - V1 PCB and its GPIO9 display chip select
+  - Camera pictures, and plugins that need PSRAM
   - Connected battery
 
 choices:

@@ -4,6 +4,7 @@ packages:
   large_icons: !include ../features/large-icons.yaml
   touch: !include ../features/capacitive-touch.yaml
   backlight: !include ../features/backlight.yaml
+  camera: !include ../features/camera.yaml
   self_test: !include ../features/self-test.yaml
   standby_key: !include ../features/standby-key.yaml
   wake_when_moved: !include ../features/wake-when-moved.yaml
