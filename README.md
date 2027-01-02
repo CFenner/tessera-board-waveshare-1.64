@@ -91,5 +91,12 @@ The package gets Tessera's shared firmware, features, fonts, and component from 
 
 See [Waveshare's board documentation](https://www.waveshare.com/wiki/ESP32-S3-Touch-AMOLED-1.64) for hardware details. The screen's layout and firmware behavior are provided by Tessera.
 
+## 3D-printed wall plug holder
+
+Want to put the screen to use without a desk stand or wall mounting? I designed a 3D-printable holder that clips onto a USB wall charger and tilts the display by 45 degrees, in portrait or landscape. Download the model from Printables: [45° wall plug display holder for Waveshare ESP32][holder].
+
+[<img src="wall-plug-holder.jpg" alt="Rendering of the display in an orange 45-degree holder, clipped onto a USB charger in a wall socket" width="600">][holder]
+
 [versions]: https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-1.64#v1
 [berrybase]: https://www.berrybase.de/waveshare-esp32-s3r8-amoled-touch-display-1-64-240mhz-280x456-16mb-flash-6-achsen-imu-3-7v
+[holder]: https://www.printables.com/model/1982245-45deg-wall-plug-display-holder-for-waveshare-esp32
