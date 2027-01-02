@@ -24,6 +24,11 @@ packages:
     ref: ${GITHUB_REF}
     files:
       - packages/features/backlight.yaml
+  camera:
+    url: https://github.com/MaxGramser/homeassistant_espscreen
+    ref: ${GITHUB_REF}
+    files:
+      - packages/features/camera.yaml
   self_test:
     url: https://github.com/MaxGramser/homeassistant_espscreen
     ref: ${GITHUB_REF}
